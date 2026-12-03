@@ -102,6 +102,48 @@ input#inp:focus{outline:none;border-color:var(--acc)}
 .ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:10px;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.stage{grid-template-columns:96px minmax(0,1fr)}.buddy svg{width:90px}.bubble{font-size:12px}.seg small{display:none}}
 @media(prefers-reduced-motion:reduce){.m .body{animation:none!important;transition:none!important}}
+header .tabs{margin-left:auto}
+.ubtn{display:flex;align-items:center;gap:8px;padding:0 14px 0 5px;min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.ubtn .ubl{color:var(--mute);font-weight:400}
+.ava{width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.play{position:relative;min-height:250px}
+.gate{position:absolute;inset:-8px;background:var(--card);border-radius:12px;display:flex;align-items:center;justify-content:center;z-index:2;text-align:center;cursor:default}
+.gate[hidden]{display:none}
+.gbody{display:flex;flex-direction:column;align-items:center;gap:14px}
+.gbody[hidden]{display:none}
+.gbody h3{margin:0;font-size:21px;line-height:1.3}
+.durs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.durs[hidden]{display:none}
+.durs .btn{min-width:76px;min-height:46px;font-size:17px;font-weight:500}
+.durs .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.go{min-height:54px;padding:0 40px;font-size:19px;box-shadow:0 4px 0 #c43c0b}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.guser{font-size:14px;color:var(--mute)}
+.link{background:none;border:0;color:var(--acc);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.cd{font-size:clamp(80px,12vw,130px);font-weight:700;color:var(--acc);line-height:1;font-variant-numeric:tabular-nums}
+.cd.pop{animation:pop .8s ease-out}
+@keyframes pop{from{transform:scale(1.7);opacity:0}30%{transform:scale(1);opacity:1}}
+#sTime.hot{color:var(--bad)}
+.box.wide{max-width:660px;max-height:90vh;overflow:auto}
+.nameRow{display:flex;gap:8px;margin:14px 0 10px}
+.nameRow input{flex:1;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:16px}
+.chip{font:inherit;font-size:14px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.bhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.chk{font-size:14px;display:flex;gap:6px;align-items:center}
+.scroll{overflow-x:auto}
+table.board{width:100%;border-collapse:collapse;font-size:15px}
+.board th{font-size:13px;color:var(--mute);font-weight:500;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.board td{padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+.board td:first-child{font-weight:700}
+.board tr:nth-child(1) td:first-child{color:var(--acc)}
+.board tr.me td{background:color-mix(in srgb,var(--acc) 12%,transparent);font-weight:500}
+.empty{text-align:center;color:var(--mute);padding:22px!important}
+.note{font-size:13px;color:var(--mute);margin:12px 0 16px}
+.btn.danger{color:var(--bad)}
+.acts .grow{flex:1}
+@media(max-width:600px){.ubtn .ubl{display:none}header .tabs{margin-left:0}}
 @media(max-width:820px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat:nth-child(4){border-left:0}.stat:nth-child(n+4){border-top:1px solid var(--line)}.stat:first-child b{font-size:30px}.key{height:42px;padding:4px 5px}.key .ko{font-size:14px}.key .en,.key .ks{display:none}.row{gap:4px}}
 @media(max-width:560px){.kb{display:none}}
 @media(prefers-reduced-motion:reduce){.key,.bar i{transition:none}}
@@ -118,6 +160,7 @@ input#inp:focus{outline:none;border-color:var(--acc)}
       <button data-m="text">짧은 글</button>
       <button data-m="custom">직접 입력</button>
     </nav>
+    <button class="ubtn" id="userBtn" aria-label="사용자와 순위표"><span class="ava" id="ava">?</span><span id="userName">이름 설정</span><span class="ubl">· 순위표</span></button>
   </header>
 
   <section class="stats" aria-live="off">
@@ -125,8 +168,8 @@ input#inp:focus{outline:none;border-color:var(--acc)}
     <div class="stat"><small>평균 타수</small><b id="sAvg">0</b></div>
     <div class="stat"><small>최고 타수</small><b id="sBest">0</b></div>
     <div class="stat"><small>정확도</small><b id="sAcc">100%</b></div>
-    <div class="stat"><small>경과 시간</small><b id="sTime">0:00</b></div>
-    <div class="stat"><small>진행</small><b id="sProg">0/0</b><div class="bar"><i id="sBar"></i></div></div>
+    <div class="stat"><small id="lTime">경과 시간</small><b id="sTime">0:00</b></div>
+    <div class="stat"><small id="lProg">진행</small><b id="sProg">0/0</b><div class="bar"><i id="sBar"></i></div></div>
   </section>
 
   <section class="tier">
@@ -158,6 +201,15 @@ input#inp:focus{outline:none;border-color:var(--acc)}
     </div>
     <input id="inp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="여기에 입력">
     <div class="hint"><span id="hintL">위 글자를 똑같이 입력하고 Enter를 누르세요.</span><span id="hintR"></span></div>
+    <div class="gate" id="gate">
+      <div class="gbody" id="gateBody">
+        <h3 id="gTitle"></h3>
+        <div class="durs" id="durs"></div>
+        <button class="btn primary go" id="go">시작하기</button>
+        <div class="guser" id="gUser"></div>
+      </div>
+      <div class="cd" id="cd" hidden aria-live="assertive"></div>
+    </div>
     </div>
    </div>
   </main>
@@ -171,14 +223,28 @@ input#inp:focus{outline:none;border-color:var(--acc)}
     <h2 id="resT">연습 완료</h2>
     <div class="big"><span id="rAvg">0</span><small style="font-size:18px;color:var(--mute);font-weight:500"> 타/분</small><span id="rNew"></span></div>
     <dl>
+      <dt>이름</dt><dd id="rName"></dd>
+      <dt>이 종목 순위</dt><dd id="rRank"></dd>
       <dt>수준</dt><dd id="rTier"></dd>
       <dt>최고 타수</dt><dd id="rBest"></dd>
       <dt>정확도</dt><dd id="rAcc"></dd>
       <dt>오타 수</dt><dd id="rErr"></dd>
       <dt>걸린 시간</dt><dd id="rTime"></dd>
-      <dt>입력한 줄</dt><dd id="rLines"></dd>
+      <dt>입력한 양</dt><dd id="rLines"></dd>
     </dl>
-    <div class="acts"><button class="btn primary" id="rAgain">다시 하기</button><button class="btn" id="rClose">닫기</button></div>
+    <div class="acts"><button class="btn primary" id="rAgain">다시 하기</button><button class="btn" id="rBoard">순위표 보기</button><button class="btn" id="rClose">닫기</button></div>
+  </div>
+</div>
+
+<div class="res" id="um" role="dialog" aria-modal="true" aria-labelledby="umT">
+  <div class="box wide">
+    <h2 id="umT">사용자와 순위표</h2>
+    <form class="nameRow" id="nameForm"><input id="nameInp" maxlength="12" placeholder="이름을 입력하세요" aria-label="이름"><button class="btn primary">저장</button></form>
+    <div class="chips" id="chips"></div>
+    <div class="bhead"><select id="catSel" aria-label="종목 고르기"></select><label class="chk"><input type="checkbox" id="perP" checked> 사람별 최고 기록만</label></div>
+    <div class="scroll"><table class="board"><thead><tr><th>순위</th><th>이름</th><th>평균 타수</th><th>최고</th><th>정확도</th><th>날짜</th></tr></thead><tbody id="bBody"></tbody></table></div>
+    <p class="note">기록은 이 브라우저에 저장돼요. 같은 컴퓨터에서 이름을 바꿔 가며 치면 서로 순위를 비교할 수 있어요.</p>
+    <div class="acts"><button class="btn" id="umClose">닫기</button><span class="grow"></span><button class="btn danger" id="clr">기록 모두 지우기</button></div>
   </div>
 </div>
 
@@ -310,15 +376,25 @@ function setFace(f,msg){
 /* ---------- 상태 ---------- */
 const $=id=>document.getElementById(id);
 const inp=$('inp');
-const S={mode:'word',set:0,items:[],idx:0,lineStart:0,strokes:0,time:0,ok:0,all:0,errs:0,best:0,lastSubmit:0,done:false,prev:''};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S={mode:'word',set:0,items:[],idx:0,lineStart:0,strokes:0,time:0,ok:0,all:0,errs:0,best:0,lastSubmit:0,done:false,prev:'',phase:'ready',t0:0,cdTimer:0,dur:store.get('typing-dur',1),user:store.get('typing-user','')};
+const DURS=[1,2,3,5];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function chop(line,max=36){const out=[];let cur='';for(const w of line.split(/\s+/)){if(!w)continue;if(cur&&(cur+' '+w).length>max){out.push(cur);cur=w}else cur=cur?cur+' '+w:w}if(cur)out.push(cur);return out}
-function recKey(){return S.mode==='song'||S.mode==='text'?S.mode+':'+S.set:S.mode}
+const timed=()=>S.mode==='word'||S.mode==='prov';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=sec=>{sec=Math.max(0,Math.ceil(sec));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')};
+function cat(){return timed()?`${MODES[S.mode]} ${S.dur}분`:S.mode==='custom'?'직접 입력':`${MODES[S.mode]} · ${(S.mode==='song'?SONGS:TEXTS)[S.set].t}`}
+function today(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`}
+function board(c,perPerson){
+  const rows=store.get('typing-records',[]).filter(r=>r.c===c).sort((a,b)=>b.avg-a.avg||b.acc-a.acc);
+  if(!perPerson)return rows;
+  const seen=new Set();return rows.filter(r=>!seen.has(r.n)&&seen.add(r.n));
+}
 
 function buildItems(){
-  if(S.mode==='word')return shuffle(WORDS).slice(0,30);
-  if(S.mode==='prov')return shuffle(PROV).slice(0,15);
+  if(S.mode==='word'){let a=[];for(let i=0;i<8;i++)a=a.concat(shuffle(WORDS));return a}
+  if(S.mode==='prov'){let a=[];for(let i=0;i<6;i++)a=a.concat(shuffle(PROV));return a}
   if(S.mode==='song')return SONGS[S.set].l.slice();
   if(S.mode==='text')return TEXTS[S.set].l.slice();
   return ($('customTxt').value||'').split(/\n+/).flatMap(l=>chop(l.trim()));
@@ -334,13 +410,37 @@ function setMode(m){
   start();
 }
 function start(){
-  Object.assign(S,{items:buildItems(),idx:0,lineStart:0,strokes:0,time:0,ok:0,all:0,errs:0,best:0,done:false,prev:'',lastBad:0,oopsUntil:0,lastKey:0});
+  clearTimeout(S.cdTimer);
+  Object.assign(S,{items:buildItems(),idx:0,lineStart:0,strokes:0,time:0,ok:0,all:0,errs:0,best:0,done:false,prev:'',lastBad:0,oopsUntil:0,lastKey:0,phase:'ready',t0:0});
   $('res').classList.remove('show');
-  inp.value='';inp.disabled=!S.items.length;
-  const r=store.get('typing-best',{})[recKey()];
-  $('rec').textContent=r?`이 연습 내 최고 평균: ${r}타`:'';
-  render();if(S.items.length)inp.focus();
+  inp.value='';inp.disabled=true;
+  showRec();showGate();render();
 }
+function showRec(){const top=board(cat(),true)[0];$('rec').textContent=top?`이 종목 1위: ${top.n} · ${top.avg}타`:'이 종목은 아직 기록이 없어요'}
+
+/* ---------- 시작 화면 · 카운트다운 ---------- */
+function showGate(){
+  $('gate').hidden=false;$('cd').hidden=true;$('gateBody').hidden=false;
+  const ok=S.items.length>0;
+  $('gTitle').textContent=timed()?`${MODES[S.mode]} · 몇 분 동안 칠까요?`:ok?`${cat()} · 끝까지 입력하면 끝나요`:'위 칸에 연습할 글을 먼저 넣어 주세요';
+  $('durs').hidden=!timed();
+  $('durs').innerHTML=DURS.map(d=>`<button class="btn" data-d="${d}" aria-pressed="${d===S.dur}">${d}분</button>`).join('');
+  $('go').disabled=!ok;
+  $('gUser').innerHTML=S.user?`<b>${esc(S.user)}</b> 님 기록으로 저장돼요 · <button class="link" data-act="user">바꾸기</button>`:`이름을 정하면 순위표에 남아요 · <button class="link" data-act="user">이름 설정</button>`;
+}
+function go(){
+  if(!S.items.length||S.phase!=='ready')return;
+  S.phase='count';$('gateBody').hidden=true;
+  const cd=$('cd');cd.hidden=false;
+  const steps=['3','2','1','시작!'];let i=0;
+  const tick=()=>{
+    cd.textContent=steps[i];cd.classList.remove('pop');void cd.offsetWidth;cd.classList.add('pop');
+    setFace(i<3?'normal':'happy',i<3?'준비…':'시작!');
+    i++;S.cdTimer=setTimeout(i<steps.length?tick:run,i<steps.length?800:450);
+  };
+  tick();
+}
+function run(){S.phase='run';S.t0=performance.now();$('gate').hidden=true;inp.disabled=false;inp.value='';inp.focus();update()}
 
 /* ---------- 그리기 ---------- */
 function charClass(i,v,T){
@@ -362,14 +462,14 @@ function nextAtom(v,T){
 }
 function render(){
   const W=S.mode==='word',T=S.items[S.idx];
-  if(!T){$('target').textContent=S.mode==='custom'?'위 칸에 연습할 글을 넣어 주세요.':'';$('prev').textContent='';$('next').textContent='';update();return}
+  if(!T){$('target').textContent='';$('prev').textContent='';$('next').textContent='';update();return}
   $('prev').textContent=S.prev;
   $('next').textContent=W?S.items.slice(S.idx+1,S.idx+6).join('  '):S.items.slice(S.idx+1,S.idx+3).join('\n');
   update();
 }
 function update(){
   const T=S.items[S.idx]||'',v=inp.value;
-  $('target').innerHTML=[...T].map((c,i)=>{const k=charClass(i,v,T);const t=c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':c;return k?`<s class="${k}">${t}</s>`:t}).join('')+(v.length>T.length?`<s class="bad">${'·'.repeat(v.length-T.length)}</s>`:'');
+  $('target').innerHTML=[...T].map((c,i)=>{const k=charClass(i,v,T);const t=esc(c);return k?`<s class="${k}">${t}</s>`:t}).join('')+(v.length>T.length?`<s class="bad">${'·'.repeat(v.length-T.length)}</s>`:'');
   const now=performance.now(),cur=S.lineStart?(now-S.lineStart)/1000:0;
   const ls=T?liveStrokes(v,T):0;
   const nowSp=cur>0.5?Math.round(ls/cur*60):0;
@@ -378,22 +478,32 @@ function update(){
   $('sAvg').textContent=avg;
   $('sBest').textContent=Math.round(S.best);
   $('sAcc').textContent=(S.all?Math.round(S.ok/S.all*100):100)+'%';
-  const sec=Math.floor(tt);$('sTime').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
-  $('sProg').textContent=S.idx+'/'+S.items.length;
-  $('sBar').style.width=(S.items.length?S.idx/S.items.length*100:0)+'%';
+  if(timed()){
+    const lim=S.dur*60,el=S.t0?Math.min(lim,(now-S.t0)/1000):0;
+    $('lTime').textContent='남은 시간';$('sTime').textContent=fmt(S.done?0:lim-el);
+    $('lProg').textContent='완료한 '+(S.mode==='word'?'낱말':'속담');$('sProg').textContent=S.idx+'개';
+    $('sBar').style.width=(el/lim*100)+'%';
+    $('sTime').classList.toggle('hot',S.phase==='run'&&lim-el<=10);
+    if(S.phase==='run'&&el>=lim){timeUp();return}
+  }else{
+    $('lTime').textContent='경과 시간';$('sTime').textContent=fmt(tt);$('sTime').classList.remove('hot');
+    $('lProg').textContent='진행';$('sProg').textContent=S.idx+'/'+S.items.length;
+    $('sBar').style.width=(S.items.length?S.idx/S.items.length*100:0)+'%';
+  }
   showTier(avg);
   // 표정: 오타 → 땀, 느려짐 → 걱정, 빠름 → 신남
   let bad=0;for(let i=0;i<v.length;i++)if(charClass(i,v,T)==='bad')bad++;
   if(bad>S.lastBad)S.oopsUntil=now+1600;
   S.lastBad=bad;
   const past=S.time?S.strokes/S.time*60:0;
-  if(S.done){}
+  if(S.done||S.phase==='count'){}
+  else if(S.phase==='ready')setFace('normal','준비됐어요. 시작해 볼까요?');
   else if(S.oopsUntil>now)setFace('oops',bad?'앗, 오타!':'앗, 틀렸어요!');
-  else if(!S.lineStart)setFace('normal',S.idx?'좋아요, 다음!':'준비됐어요. 시작해 볼까요?');
+  else if(!S.lineStart)setFace('normal',S.idx?'좋아요, 다음!':'자, 시작!');
   else if(cur>2&&(now-S.lastKey>2500||(past&&nowSp<past*0.75)||(!past&&cur>4&&nowSp<120)))setFace('slow','조금 느려졌어요…');
   else if(cur>1.5&&(nowSp>=Math.max(300,past*1.05)||(past&&nowSp>past*1.15)))setFace('happy','빠르다! 이대로!');
   else setFace('normal','좋아요, 계속!');
-  if(!T||S.done){lightKey(null);$('hintR').textContent='';return}
+  if(!T||S.phase!=='run'){lightKey(null);$('hintR').textContent='';return}
   if(bad||v.length>T.length){lightKey(null);kb.querySelector('[data-k="Back"]').classList.add('on');$('hintR').textContent='오타를 delete로 지워 주세요'}
   else $('hintR').textContent='다음 키: '+lightKey(nextAtom(v,T));
   const last=v[v.length-1],want=T[v.length-1];
@@ -405,7 +515,7 @@ function update(){
 /* ---------- 입력 처리 ---------- */
 function submit(){
   const now=performance.now();
-  if(S.done||now-S.lastSubmit<150)return;
+  if(S.phase!=='run'||now-S.lastSubmit<150)return;
   const v=inp.value.replace(/\s+$/,''),T=S.items[S.idx];
   if(!v||!T)return;
   S.lastSubmit=now;
@@ -420,23 +530,71 @@ function submit(){
   inp.value='';inp.blur();inp.focus();
   if(S.idx>=S.items.length)finish();else render();
 }
+function timeUp(){
+  const v=inp.value,T=S.items[S.idx]||'';
+  if(v&&S.lineStart){
+    const sec=(performance.now()-S.lineStart)/1000;
+    let ok=0,n=v.length;if(charClass(n-1,v,T)==='cur')n--;
+    for(let i=0;i<n;i++)if(v[i]===T[i])ok++;
+    S.ok+=ok;S.all+=n;S.errs+=n-ok;
+    if(sec>0.3){S.strokes+=liveStrokes(v,T);S.time+=sec}
+  }
+  finish();
+}
 function finish(){
-  S.done=true;render();
+  S.done=true;S.phase='done';inp.disabled=true;render();
   const avg=S.time?Math.round(S.strokes/S.time*60):0,acc=S.all?Math.round(S.ok/S.all*100):0;
-  const all=store.get('typing-best',{}),k=recKey(),isNew=avg>0&&avg>(all[k]||0);
-  if(isNew){all[k]=avg;store.set('typing-best',all)}
-  $('rAvg').textContent=avg;$('rNew').innerHTML=isNew?'<span class="new">최고 기록</span>':'';
+  const name=S.user||'손님',c=cat();
+  const recs=store.get('typing-records',[]);
+  const prevBest=recs.filter(r=>r.c===c&&r.n===name).reduce((m,r)=>Math.max(m,r.avg),0);
+  const isNew=avg>0&&avg>prevBest;
+  if(avg>0){recs.push({n:name,c,avg,best:Math.round(S.best),acc,cnt:S.idx,d:today()});store.set('typing-records',recs.slice(-500))}
+  const b=board(c,true),rank=b.findIndex(r=>r.n===name)+1;
+  $('rAvg').textContent=avg;$('rNew').innerHTML=isNew?'<span class="new">내 최고 기록</span>':'';
+  $('rName').textContent=name;
+  $('rRank').textContent=rank?`${rank}위 / ${b.length}명`:'-';
   $('rBest').textContent=Math.round(S.best)+' 타/분';$('rAcc').textContent=acc+'%';$('rErr').textContent=S.errs+'개';
-  const s=Math.round(S.time);$('rTime').textContent=Math.floor(s/60)+'분 '+(s%60)+'초';
-  $('rLines').textContent=S.items.length+(S.mode==='word'?'개 낱말':'줄');
-  $('resT').textContent=MODES[S.mode]+' 완료';
+  const s=Math.round(S.time);
+  $('rTime').textContent=timed()?`${S.dur}분 (실제 입력 ${Math.floor(s/60)}분 ${s%60}초)`:Math.floor(s/60)+'분 '+(s%60)+'초';
+  $('rLines').textContent=S.idx+(S.mode==='word'?'개 낱말':S.mode==='prov'?'개 속담':'줄');
+  $('resT').textContent=(timed()?'시간 끝! ':'')+c+' 완료';
   $('rTier').textContent=tierOf(avg).n;
   const rf=acc<90?'oops':avg>=300&&acc>=95?'happy':avg<150?'slow':'normal';
   $('rFace').innerHTML=MASCOT;$('rFace').querySelector('.m').dataset.face=rf;
   setFace(rf,rf==='happy'?'최고예요!':rf==='oops'?'오타가 좀 많았어요':rf==='slow'?'다음엔 더 빨리!':'수고했어요!');
+  showRec();
   $('res').classList.add('show');$('rAgain').focus();
 }
+
+/* ---------- 사용자 · 순위표 ---------- */
+function paintUser(){$('userName').textContent=S.user||'이름 설정';$('ava').textContent=S.user?[...S.user][0]:'?'}
+function names(){return[...new Set([...store.get('typing-users',[]),...store.get('typing-records',[]).map(r=>r.n)])].filter(n=>n&&n!=='손님')}
+function renderChips(){
+  const ns=names();
+  $('chips').innerHTML=ns.length?'<span>이 컴퓨터 사용자</span>'+ns.map(n=>`<button class="chip" data-n="${esc(n)}" aria-pressed="${n===S.user}">${esc(n)}</button>`).join(''):'';
+}
+function renderBoard(){
+  const rows=board($('catSel').value,$('perP').checked);
+  $('bBody').innerHTML=rows.length?rows.slice(0,30).map((r,i)=>`<tr class="${r.n===S.user?'me':''}"><td>${i+1}</td><td>${esc(r.n)}</td><td>${Number(r.avg)}타</td><td>${Number(r.best)}타</td><td>${Number(r.acc)}%</td><td>${esc(r.d)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">아직 이 종목 기록이 없어요.</td></tr>';
+}
+function openUser(){
+  $('res').classList.remove('show');
+  $('nameInp').value=S.user;renderChips();
+  const cats=[...new Set(store.get('typing-records',[]).map(r=>r.c))],c=cat();
+  if(!cats.includes(c))cats.unshift(c);
+  $('catSel').innerHTML=cats.map(x=>`<option>${esc(x)}</option>`).join('');$('catSel').value=c;
+  renderBoard();$('clr').textContent='기록 모두 지우기';$('clr').dataset.arm='';
+  $('um').classList.add('show');$('nameInp').focus();
+}
+function setUser(n){
+  n=(n||'').trim().slice(0,12);S.user=n;store.set('typing-user',n);
+  if(n){const u=store.get('typing-users',[]);if(!u.includes(n)){u.push(n);store.set('typing-users',u)}}
+  paintUser();renderChips();renderBoard();if(S.phase==='ready')showGate();
+}
+
+/* ---------- 이벤트 ---------- */
 inp.addEventListener('input',()=>{
+  if(S.phase!=='run')return;
   S.lastKey=performance.now();
   if(!S.lineStart&&inp.value)S.lineStart=S.lastKey;
   if(S.mode==='word'&&/\s$/.test(inp.value)){if(inp.value.trim())submit();else inp.value='';return}
@@ -446,16 +604,41 @@ inp.addEventListener('keydown',e=>{
   if(e.key==='Enter'){setTimeout(submit,20);return}
   if(e.key==='Escape'){e.preventDefault();start()}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('res').classList.contains('show'))$('res').classList.remove('show')});
-$('card').addEventListener('click',()=>inp.focus());
+document.addEventListener('keydown',e=>{
+  const modal=document.querySelector('.res.show');
+  if(e.key==='Escape'&&modal){modal.classList.remove('show');return}
+  if(e.key==='Escape'&&S.phase==='count'){start();return}
+  const tag=(document.activeElement||{}).tagName;
+  if(e.key==='Enter'&&!modal&&S.phase==='ready'&&!['TEXTAREA','INPUT','BUTTON','SELECT'].includes(tag)){e.preventDefault();go()}
+});
+$('gate').addEventListener('click',e=>{
+  e.stopPropagation();
+  const d=e.target.closest('[data-d]');if(d){S.dur=+d.dataset.d;store.set('typing-dur',S.dur);showGate();showRec();update();return}
+  if(e.target.closest('[data-act=user]'))openUser();
+});
+$('go').addEventListener('click',go);
+$('card').addEventListener('click',()=>{if(S.phase==='run')inp.focus()});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
 $('setSel').addEventListener('change',e=>{S.set=+e.target.value;start()});
 $('restart').addEventListener('click',start);
 $('rAgain').addEventListener('click',start);
 $('rClose').addEventListener('click',()=>$('res').classList.remove('show'));
+$('rBoard').addEventListener('click',openUser);
+$('userBtn').addEventListener('click',openUser);
+$('nameForm').addEventListener('submit',e=>{e.preventDefault();setUser($('nameInp').value)});
+$('chips').addEventListener('click',e=>{const c=e.target.closest('[data-n]');if(c){setUser(c.dataset.n);$('nameInp').value=S.user}});
+$('catSel').addEventListener('change',renderBoard);
+$('perP').addEventListener('change',renderBoard);
+$('umClose').addEventListener('click',()=>$('um').classList.remove('show'));
+$('clr').addEventListener('click',e=>{
+  const b=e.currentTarget;
+  if(!b.dataset.arm){b.dataset.arm='1';b.textContent='한 번 더 누르면 모두 삭제돼요';return}
+  store.set('typing-records',[]);b.dataset.arm='';b.textContent='기록 모두 지우기';renderBoard();showRec();
+});
 $('customTxt').value=store.get('typing-custom','');
 $('customGo').addEventListener('click',()=>{store.set('typing-custom',$('customTxt').value);start()});
-setInterval(()=>{if(!S.done)update()},250);
+setInterval(()=>{if(S.phase==='run')update()},200);
+paintUser();
 setMode('word');
 }
 </script>
