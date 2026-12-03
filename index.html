@@ -560,7 +560,7 @@ function finish(){
   $('rBest').textContent=Math.round(S.best)+' 타/분';$('rAcc').textContent=acc+'%';$('rErr').textContent=S.errs+'개';
   const s=Math.round(S.time);
   $('rTime').textContent=timed()?`${S.dur}분 (실제 입력 ${Math.floor(s/60)}분 ${s%60}초)`:Math.floor(s/60)+'분 '+(s%60)+'초';
-  $('rLines').textContent=S.mode==='word'?`${S.okItems}개 성공 / ${S.idx}개 입력`:S.idx+(S.mode==='prov'?'개 속담':'줄');
+  $('rLines').textContent=timed()?`${S.okItems}개 성공 / ${S.idx}개 입력`:S.idx+'줄';
   $('resT').textContent=(timed()?'시간 끝! ':'')+c+' 완료';
   $('rTier').textContent=tierOf(avg).n;
   const rf=acc<90?'oops':avg>=300&&acc>=95?'happy':avg<150?'slow':'normal';
@@ -578,8 +578,8 @@ function renderChips(){
   $('chips').innerHTML=ns.length?'<span>이 컴퓨터 사용자</span>'+ns.map(n=>`<button class="chip" data-n="${esc(n)}" aria-pressed="${n===S.user}">${esc(n)}</button>`).join(''):'';
 }
 function renderBoard(){
-  const c=$('catSel').value,word=c.startsWith(MODES.word),rows=board(c,$('perP').checked);
-  $('bHead').innerHTML='<tr><th>순위</th><th>이름</th><th>평균 타수</th><th>'+(word?'성공한 낱말':'최고 타수')+'</th><th>정확도</th><th>날짜</th></tr>';
+  const c=$('catSel').value,unit=c.startsWith(MODES.word)?'낱말':c.startsWith(MODES.prov)?'속담':'',word=!!unit,rows=board(c,$('perP').checked);
+  $('bHead').innerHTML='<tr><th>순위</th><th>이름</th><th>평균 타수</th><th>'+(word?'성공한 '+unit:'최고 타수')+'</th><th>정확도</th><th>날짜</th></tr>';
   const mid=r=>word?(r.win==null?'-':Number(r.win)+'개'):Number(r.best)+'타';
   $('bBody').innerHTML=rows.length?rows.slice(0,30).map((r,i)=>`<tr class="${r.n===S.user?'me':''}"><td>${i+1}</td><td>${esc(r.n)}</td><td>${Number(r.avg)}타</td><td>${mid(r)}</td><td>${Number(r.acc)}%</td><td>${esc(r.d)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">아직 이 종목 기록이 없어요.</td></tr>';
 }
